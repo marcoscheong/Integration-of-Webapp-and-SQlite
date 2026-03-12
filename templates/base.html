@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{% block title %}My Webpage{% endblock %}</title>
+    <style>
+        .disabled {
+            pointer-events: none;
+            color: gray;
+            text-decoration: none;
+        }
+    </style>
+</head>
+<body>
+    <div id="header">
+	{% block header %}
+		{% if session['user'] %}
+		<a href="{{ url_for('add_record') }}" 
+			class="{{ 'disabled' if request.endpoint == 'add_record' }}">Add Record</a> |
+		<a href="{{ url_for('del_record') }}" 
+			class="{{ 'disabled' if request.endpoint == 'del_record' }}">Delete Record</a> |
+		<a href="{{ url_for('upd_record') }}" 
+			class="{{ 'disabled' if request.endpoint == 'upd_record' }}">Update Record</a> |
+		<a href="{{ url_for('view_record') }}" 
+			class="{{ 'disabled' if request.endpoint == 'view_record' }}">View Record</a> |	
+		<a href="{{ url_for('view_all') }}" 
+			class="{{ 'disabled' if request.endpoint == 'view_all' }}">View all</a> |				
+		<a href="{{ url_for('logout') }}">Logout</a>
+		
+		{% else %}
+		<a href="{{ url_for('login') }}" 
+			class="{{ 'disabled' if request.endpoint == 'login' }}">Login</a>
+		{% endif %}
+		
+	{% endblock %}
+	</div>
+    <div id="content">{% block content %}{% endblock %}</div>
+</body>
+</html>

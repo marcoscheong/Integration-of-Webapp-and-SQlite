@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Update Record{% endblock %}
+{% block content %}
+    <h1>Update Record</h1>
+    <form action="{{ url_for('upd_record') }}" method="POST">
+        <table>
+            <tr>
+                <td>Student ID:</td>
+                <td><input type="text" name="student_id" required></td>
+            </tr>
+            <tr>
+                <td>Field to Update:</td>
+                <td>
+                    <select name="field_name">
+                        <option value="student_name">Student Name</option>
+                        <option value="tshirt_size">T-Shirt Size</option>
+                        <option value="class_id">Class ID</option>
+                        <option value="year_enrolled">Year Enrolled</option>
+                        <option value="cca">CCA</option>
+                        <option value="graduated">Graduated</option>
+                    </select>
+                </td>
+            </tr>
+            <tr>
+                <td>New Value:</td>
+                <td><input type="text" name="new_value" required></td>
+            </tr>
+            <tr>
+                <td colspan="2" align="center">
+                    <input type="submit" value="Update Record">
+                </td>
+            </tr>
+        </table>
+    </form>
+
+    {% if msg %}
+        <div style="color: {{ msg[1] }}; margin-top: 10px;">{{ msg[0] }}</div>
+    {% endif %}
+{% endblock %}

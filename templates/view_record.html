@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}View Record{% endblock %}
+{% block content %}
+	<h1>View Record</h1>
+	<p>View a student record.
+		<form action="{{ url_for('view_record') }}" method="POST">
+			<table>
+				<tr>
+					<td>Student ID</td>
+					<td><input type="text" name="student_id" required></td>
+				</tr>			
+				<tr>
+					<td colspan=2 align="center">
+					<input type="submit" value="Submit"></td>
+				</tr>		
+			</table>				
+		</form>
+		<div>
+			<span style="color: {{ msg[1] }};">{{ msg[0] }}</span>
+			{% if record: %}
+			<table border=1>
+				<tr>
+					<th>Student ID</th>
+					<th>Student Name</th>
+					<th>Tshirt Size</th>
+					<th>Class ID</th>
+					<th>Year Enrolled</th>
+					<th>CCA</th>
+					<th>Graduated</th>
+				</tr>
+				<tr>
+					<td>{{record[0][0]}}</td>
+					<td>{{record[0][1]}}</td>
+					<td>{{record[0][2]}}</td>
+					<td>{{record[0][3]}}</td>
+					<td>{{record[0][4]}}</td>
+					<td>{{record[0][5]}}</td>
+					<td>{{record[0][6]}}</td>
+				</tr>
+			</table>
+			{% endif %}
+		</div>
+	</p>
+{% endblock %}

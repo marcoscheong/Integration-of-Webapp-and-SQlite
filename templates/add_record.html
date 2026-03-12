@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block title %}Add Record{% endblock %}
+{% block content %}
+	<h1>Add Record</h1>
+	<p>Add a new student record.
+		<form action="{{ url_for('add_record') }}" method="POST">
+			<table>
+				<tr>
+					<td>Student ID</td>
+					<td><input type="text" name="student_id" required></td>
+				</tr>
+				<tr>
+					<td>Student Name</td>
+					<td><input type="text" name="student_name" required></td>
+				</tr>
+				<tr>
+					<td>Tshirt Size</td>
+					<td><input type="text" name="tshirt_size" required></td>
+				</tr>
+				<tr>
+					<td>Class ID</td>
+					<td><input type="text" name="class_id" required></td>
+				</tr>
+				<tr>
+					<td>Year Enrolled</td>
+					<td><input type="text" name="year_enrolled" required></td>
+				</tr>			
+				<tr>
+					<td>CCA</td>
+					<td><input type="text" name="cca" required></td>
+				</tr>
+				<tr>
+					<td>Graduated</td>
+					<td><input type="text" name="graduated" required></td>
+				</tr>				
+				<tr>
+					<td colspan=2 align="center">
+					<input type="submit" value="Submit"></td>
+				</tr>		
+			</table>				
+		</form>
+		<div>
+			<span style="color: {{ msg[1] }};">{{ msg[0] }}</span>		
+		</div>
+	</p>
+{% endblock %}
